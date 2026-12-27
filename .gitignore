@@ -1,5 +1,4 @@
 /build
 /bin
 /lib
-conanfile.txt
 CMakeUserPresets.json

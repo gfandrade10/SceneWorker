@@ -1,0 +1,7 @@
+[requires]
+poco/1.9.4
+zlib/1.2.13
+
+[generators]
+CMakeDeps
+CMakeToolchain
