@@ -1,4 +1,4 @@
-result=$(./bin/SceneWorker.exe)
+result=$(./bin/SceneWorker.exe --file clouds/pc_test.json)
 exit_code=$?
 
 echo ""
