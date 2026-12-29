@@ -11,11 +11,11 @@ void SceneWorker::print_data() const &
 {
     if(!m_CloudData.empty())
     {
-        fmt::println("Clouds Directory: {}\n", m_CloudData.front());
+        fmt::println("Clouds Directory: \"{}\"\n", m_CloudData.front());
         size_t len = m_CloudData.size();
 
         fmt::println("Files:");
         for(size_t i = 1; i < len; i++)
-            fmt::println("{}", m_CloudData[i]);
+            fmt::println("\"{}\"", m_CloudData[i]);
     }
 }

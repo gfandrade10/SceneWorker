@@ -1,7 +1,7 @@
 {
   "part_name": "Part_A001",
   "point_cloud_count": 4,
-  "pc_directory": "C:/Codes/cppStuff/SceneWorker/clouds/",
+  "pc_directory": "C:/Codes/cppStuff/SceneWorker/clouds",
   "clouds": [
     "PC0001.fls",
     "PC0002.fls",

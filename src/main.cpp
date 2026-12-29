@@ -49,7 +49,7 @@ int main(int argc, char* argv[])
 
             Clouds.push_back(dir);
             for(const auto& it: JData["clouds"])
-                Clouds.emplace_back(dir + it.get<std::string>());
+                Clouds.emplace_back(dir + "/" + it.get<std::string>());
 
             if(NClouds != Clouds.size() - 1)
             {
