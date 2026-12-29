@@ -13,3 +13,12 @@ Dependency manager:     Conan 2
 Language/Standard:      C++ / C++17
 Target:                 Windows x64
 ```
+
+Quick build (Git bash with Ninja + MSVC - defined on profile)
+```
+git clone git@github.com:gfandrade10/SceneWorker.git
+mkdir build lib bin
+conan install . --build=missing --output-folder=build --profile=msvc14 --settings build_type=Release
+cmake --preset conan-release
+cmake --build --preset conan-release
+```
