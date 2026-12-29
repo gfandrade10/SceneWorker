@@ -3,7 +3,8 @@ Quick utility tool to load, process, register and export point clouds using FARO
 ``https://developer.faro.com/scene_api/``
 
 ```
---- Tooling used ---
+     --- Tooling used ---
+
 Component:              Tool
 Editor:                 Neovim
 Compiler:               MSVC
