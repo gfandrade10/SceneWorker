@@ -25,8 +25,19 @@ int main(int argc, char* argv[])
     // Clouds[0] stands for the directory while Clouds[i > 0] is for the FLS files themselves.
     std::vector<std::string> Clouds {};
 
-    std::fstream FSClouds(PCloudPath);
-    nlohmann::json JData = nlohmann::json::parse(FSClouds);
+    std::ifstream FSClouds(PCloudPath);
+    nlohmann::json JData;
+
+    if(FSClouds.is_open())
+    {
+        JData = nlohmann::json::parse(FSClouds);
+    }
+    else 
+    {
+        fmt::println("ERROR: could not open the JSON file.");
+        return 2;
+    }
+
     bool OkFlag = false;
 
     if(!JData.empty())
@@ -43,7 +54,7 @@ int main(int argc, char* argv[])
             if(NClouds != Clouds.size() - 1)
             {
                 fmt::println("ERROR: Number of clouds is different from FLS files count, ending application.\n");
-                return 2;
+                return 3;
             }
             
             OkFlag = true;
