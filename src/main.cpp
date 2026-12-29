@@ -82,7 +82,6 @@ int main(int argc, char* argv[])
     }
 
     fmt::println("");
-    fmt::println("Path: {}", PCloudPath);
     fmt::println("C++ SceneWorker pipeline is working");
     fmt::println("C++17 with MSVC\n");
     return 0;
