@@ -5,12 +5,11 @@ Quick utility tool to load, process, register and export point clouds using FARO
 ```
      --- Tooling used ---
 
-Component:              Tool
-Editor:                 Neovim
-Compiler:               MSVC
-Shell:                  Git Bash
+Text editor:            Neovim + clangd + neocmakelsp
+Compiler:               Microsoft Visual C++ 14
+Shell:                  VS Powershell / Git Bash
 Build system:           CMake
 Dependency manager:     Conan 2
-Language:               C++17
+Language/Standard:      C++ / C++17
 Target:                 Windows x64
 ```
