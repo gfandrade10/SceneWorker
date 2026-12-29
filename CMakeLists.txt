@@ -22,5 +22,7 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/src)
 add_executable(${PROJECT_NAME} ${CMAKE_SOURCE_DIR}/src/main.cpp)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE 
-    PROJECT_SETTINGS
+    APP
+    nlohmann_json::nlohmann_json
+    CLI11::CLI11
 )

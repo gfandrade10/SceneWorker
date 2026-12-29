@@ -1,9 +1,12 @@
-result=$(./bin/SceneWorker.exe --file clouds/pc_test.json)
-exit_code=$?
+#bash
 
 echo ""
 echo "Running SceneWorker..."
 echo ""
+
+result=$(./bin/SceneWorker.exe --file clouds/pc_test.json)
+exit_code=$?
+
 echo "----------------------"
 echo "$result"
 echo "----------------------"

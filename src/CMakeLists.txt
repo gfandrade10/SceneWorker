@@ -16,6 +16,10 @@ target_compile_features(PROJECT_SETTINGS INTERFACE
 
 target_link_libraries(PROJECT_SETTINGS INTERFACE
     fmt::fmt
-    nlohmann_json::nlohmann_json
-    CLI11::CLI11
 )
+
+add_library(APP STATIC
+    ${CMAKE_SOURCE_DIR}/src/SceneWorker.cpp
+)
+
+target_link_libraries(APP PUBLIC PROJECT_SETTINGS)

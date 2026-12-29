@@ -1,11 +1,13 @@
-#include <fmt/base.h>
 #include <fstream>
 #include <string>
+#include <utility>
 #include <vector>
 #include <nlohmann/json.hpp>
 
 #include "fmt/core.h"
 #include "CLI/CLI.hpp"
+#include "SceneWorker.h"
+#include "ElapsedTime.h"
 
 int main(int argc, char* argv[])
 {
@@ -38,10 +40,6 @@ int main(int argc, char* argv[])
             for(const auto& it: JData["clouds"])
                 Clouds.emplace_back(dir + it.get<std::string>());
 
-            fmt::println("Point cloud directory + FLS path:");
-            for(const auto& it: Clouds)
-                fmt::println("{}", it);
-
             if(NClouds != Clouds.size() - 1)
             {
                 fmt::println("ERROR: Number of clouds is different from FLS files count, ending application.\n");
@@ -61,7 +59,15 @@ int main(int argc, char* argv[])
     {
         // call SceneWorker app here, i.e:
         // SceneWorker SceneApp(Clouds);
-        // Do the work!
+        // SceneApp.run();
+        // ...
+        SceneWorker SceneApp(std::move(Clouds));
+
+        // run the function while storing the total elapsed time into a float variable - optional usage.
+        float ETime = ElapsedTime(&SceneWorker::print_data, &SceneApp);
+
+        fmt::println("");
+        fmt::println("Total time to run the app: {} ms", ETime);
     }
 
     fmt::println("");
